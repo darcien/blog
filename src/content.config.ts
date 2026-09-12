@@ -35,4 +35,16 @@ const garden = defineCollection({
   }),
 });
 
-export const collections = { posts, garden };
+const games = defineCollection({
+  loader: glob({ base: "./src/content/games", pattern: "*.md" }),
+  schema: ({ image }) =>
+    z.object({
+      title: z.string().min(1),
+      favourite: z.boolean().optional(),
+      igdb_url: z.string().startsWith("https://www.igdb.com/games/").optional(),
+      cover: image().optional(),
+      draft: z.boolean().optional(),
+    }),
+});
+
+export const collections = { posts, garden, games };

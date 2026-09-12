@@ -2,9 +2,16 @@
 import Base from "../../layouts/Base.astro";
 import { getCollection } from "astro:content";
 
-const entries = (await getCollection("garden")).toSorted((a, b) =>
-  a.data.title.localeCompare(b.data.title),
-);
+const entries = [
+  ...(await getCollection("garden")).map((entry) => ({
+    title: entry.data.title,
+    href: `/garden/${entry.id}`,
+  })),
+  // /games is not really garden, and /garden/games feels weird.
+  // but having a new top level link for /games also feels crowded.
+  // for now just piggyback garden for random pages.
+  { title: "Games", href: "/games" },
+].toSorted((a, b) => a.title.localeCompare(b.title));
 ---
 
 <Base title="Garden" showTitle={true}>
@@ -26,7 +33,7 @@ const entries = (await getCollection("garden")).toSorted((a, b) =>
   <ul class="garden-list" data-pagefind-ignore>
     {entries.map((entry) => (
       <li>
-        <a href={`/garden/${entry.id}`}>{entry.data.title}</a>
+        <a href={entry.href}>{entry.title}</a>
       </li>
     ))}
   </ul>

@@ -1,0 +1,214 @@
+---
+import Base from "../../layouts/Base.astro";
+import { Image } from "astro:assets";
+import PixelHeart from "../../assets/img/pixel-heart.svg";
+import { getCollection } from "astro:content";
+import { hasPage } from "../../lib/games";
+
+const games = (await getCollection("games")).toSorted((a, b) =>
+  a.data.title.localeCompare(b.data.title),
+);
+---
+
+<Base title="Games" showTitle={true}>
+  <p>Games I play or finished.</p>
+  {games.length === 0 && <p>No games yet.</p>}
+  {games.length > 0 && (
+    <div class="games">
+      <fieldset class="view-toggle">
+        <legend class="sr-only">Layout</legend>
+        <div class="view-switch">
+          <label class="view-btn">
+            <input type="radio" name="games-view" value="grid" checked />
+            Grid
+          </label>
+          <label class="view-btn">
+            <input type="radio" name="games-view" value="list" />
+            List
+          </label>
+        </div>
+      </fieldset>
+      <ul class="game-grid">
+        {games.map((entry) => {
+          const linked = hasPage(entry);
+          const Tile = linked ? "a" : "div";
+          return (
+            <li>
+              <Tile
+                class="game-tile"
+                href={linked ? `/games/${entry.id}` : undefined}
+              >
+                {entry.data.cover && (
+                  <Image
+                    class="game-cover"
+                    src={entry.data.cover}
+                    alt=""
+                    width={300}
+                    widths={[300, 600]}
+                    sizes="300px"
+                    loading="lazy"
+                  />
+                )}
+                <span>
+                  <span class="game-title">{entry.data.title}</span>
+                  {entry.data.favourite && (
+                    <span class="game-fav">
+                      &nbsp;
+                      <PixelHeart
+                        width={14}
+                        height={12}
+                        role="img"
+                        aria-label="Favourite"
+                      />
+                    </span>
+                  )}
+                </span>
+              </Tile>
+            </li>
+          );
+        })}
+      </ul>
+    </div>
+  )}
+</Base>
+
+<style>
+  .game-grid {
+    list-style: none;
+    padding-inline-start: 0;
+    margin-block-start: var(--flow-space);
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: var(--flow-space);
+  }
+  .game-grid li {
+    margin-block-start: 0;
+  }
+  .game-grid li,
+  .game-tile {
+    display: flex;
+    flex-direction: column;
+    gap: var(--flow-space-tight);
+  }
+  /* The hover state covers the whole tile, so it matches the click area. A
+     fill would hide the cover, so the cover border turns accent instead. */
+  a.game-tile {
+    color: inherit;
+    text-decoration: none;
+  }
+  a.game-tile .game-title {
+    color: var(--accent);
+  }
+  a.game-tile:is(:hover, :focus-visible) {
+    background: none;
+  }
+  a.game-tile:hover .game-title {
+    color: var(--bg);
+    background: var(--accent);
+  }
+  a.game-tile:hover .game-cover {
+    border-color: var(--accent);
+  }
+  /* The heart is grey and outside the hover fill, so it does not look like
+     part of the title. nowrap keeps it on the line of the last title word. */
+  .game-fav {
+    color: var(--text-secondary);
+    white-space: nowrap;
+  }
+  a.game-tile:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 0;
+  }
+  .game-cover {
+    inline-size: 100%;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+    border: 1px solid var(--border);
+    border-radius: 3px;
+  }
+
+  /* -- View toggle -- */
+  .view-toggle {
+    border: none;
+    padding: 0;
+    margin: 0;
+    margin-block-start: var(--flow-space);
+    display: flex;
+    justify-content: flex-start;
+  }
+  /* The frame has the border, not each button, so the shared edge is one line.
+     overflow:hidden clips the accent fill to the corner radius. */
+  .view-switch {
+    display: flex;
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    overflow: hidden;
+  }
+  .view-btn {
+    font-size: var(--font-size-secondary);
+    color: var(--text-secondary);
+    padding: 0.25em 0.75em;
+    cursor: pointer;
+    user-select: none;
+  }
+  .view-btn + .view-btn {
+    border-inline-start: 1px solid var(--border);
+  }
+  .view-btn:has(:checked) {
+    color: var(--bg);
+    background: var(--accent);
+  }
+  .view-btn:hover {
+    color: var(--bg);
+    background: var(--accent);
+  }
+  /* The ring is inset. An outset ring would touch the other button. The frame
+     clip would also hide it. */
+  .view-btn:has(:focus-visible) {
+    outline: 2px solid var(--accent);
+    outline-offset: -2px;
+  }
+  /* Hide the radio but keep it focusable. display:none removes it from the tab
+     order. */
+  .view-btn input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  /* -- List layout -- */
+  /* The list view reuses the grid markup. The "»" marker matches the garden
+     and TOC lists. */
+  .games:has(input[value="list"]:checked) {
+    .game-grid {
+      display: block;
+    }
+    /* Hanging indent: "» " is two monospace cells, so a wrapped line starts
+       under the title, not under the marker. */
+    .game-grid li {
+      display: block;
+      margin-block-start: var(--flow-space-tight);
+      padding-inline-start: 2ch;
+      text-indent: -2ch;
+    }
+    .game-grid li:first-child {
+      margin-block-start: 0;
+    }
+    .game-grid li::before {
+      content: "» " / "";
+      color: var(--text-secondary);
+    }
+    .game-cover {
+      display: none;
+    }
+    .game-tile {
+      display: inline;
+    }
+  }
+</style>
