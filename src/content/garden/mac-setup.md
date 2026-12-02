@@ -104,7 +104,7 @@ https://github.com/Gogh-Co/Gogh
 
 ## Software (CLI)
 
-Setup Homebrow, follow official docs https://brew.sh/
+Setup Homebrew, follow official docs https://brew.sh/
 
 Then follow the readme in the dotfiles https://git.darcien.me/darcien/dotfiles
 
