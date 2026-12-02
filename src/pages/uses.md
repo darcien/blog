@@ -13,7 +13,9 @@ Keeping track of things I'm using daily.
 - Mac mini M4, 24 GB
 - Refurbished iPhone 15 Pro with replaced display, back gesture sometimes
   doesn't register
-- MacBook 15” from 2015 for home server (Home Assistant etc.)\*
+- ~~MacBook 15” from 2015 for home server (Home Assistant etc.)~~\*
+  I think it might be dead after 11 years, it's offline and unresponsive to my ping.
+  I can't check the physical state while being 5000 km away from the machine.
 
 ### Docks
 
@@ -44,11 +46,17 @@ Keeping track of things I'm using daily.
 - AfterShokz Aeropex AS800 bone conducting headset from 2021
 - [Yamaha AG06](https://ca.yamaha.com/en/products/music_production/interfaces/ag_series/index.html):
   an overkill mixer to consolidate audio sources so I can hear them all at once\*
+- [Yamaha AG03MK2](https://au.yamaha.com/en/business/audio/products/mixers/ag/ag03mk2/):
+  it's very hard to find audio interfaces with the 3-5 of input channels in the market with good quality.
+  Usually it's very basic 2-channels or production grade 48-channels.
+  So, here I am with my second Yamaha AG series.
 - Sony SRS-XB10 Bluetooth speaker thats wired to the audio mixer all the time\*
 - [Samson Meteor Microphone](https://samsontech.com/products/microphones/usb-microphones/meteormic/)
   that rarely gets used these days because I sound the same as using a MacBook mic
   on calls\*
-- Tanchjim One (3.5mm jack one, with mic), a cheap but decent IEM bought on Jan 2025
+- Tanchjim One, a cheap but decent IEM
+- Truthear GATE, a cheap but [insane](https://www.audiosciencereview.com/forum/index.php?threads/truthear-gate-17-iem-review.61784/) IEM
+- TRN Black Pearl, portable USB DAC for devices with no audio output port
 
 ### Others
 
@@ -114,6 +122,7 @@ followed up by this [Brewfile](https://git.darcien.me/darcien/dotfiles/src/branc
 
 ## Changelog
 
+- 2026-12-03: add new audio gear, RIP macbook
 - 2026-06-12: remove old nix setup
 - 2025-05-30: 2025 updates, mark items as left behind
 - 2025-01-14: add Tanchjim IEM
