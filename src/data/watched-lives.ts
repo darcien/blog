@@ -374,6 +374,11 @@ export const WATCHED_LIVES: WatchedLive[] = [
       "薄井友里・川村玲奈のすーぱーかわちぃ☆ゆりれいしょん レク5〜がくえんちゃい〜",
     platform: "Zaiko",
   },
+  {
+    date: "2026-11-29",
+    title: "湊みやの『一枚いいですか？』〜1st Location 福岡編〜",
+    platform: "Zaiko",
+  },
 ];
 
 const monthName = (yearMonth: string) =>

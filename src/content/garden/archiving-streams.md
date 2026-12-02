@@ -2,7 +2,7 @@
 title: "Archiving Streams"
 created: 2026-04-18
 show_toc: true
-updated: 2026-10-25T09:34:47Z
+updated: 2026-12-03
 ---
 
 These are notes on how I _might_ archive some streams to appreciate later.
@@ -11,7 +11,7 @@ Even if I accidentally did it, it would be for personal fair use only.
 
 ## Zaiko
 
-> Last tried 2026-10-25: works. yt-dlp version 2026.10.23.233055
+> Last tried 2026-12-03: works. yt-dlp version 2026.10.29.232701
 
 Zaiko extractor is currently broken.
 Open issue [here](https://github.com/yt-dlp/yt-dlp/issues/16157).
