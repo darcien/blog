@@ -1,10 +1,8 @@
 # Blog (Astro)
 
-<important-instructions>
 - Never modify ./src/styles/reset.css. Override or extend it.
 - Read ./docs/CSS_GUIDE.md before doing styling with CSS
 - After any code change, run `bun run precommit`. Fix any errors before finishing.
-</important-instructions>
 
 ## Commands
 
