@@ -1,5 +1,7 @@
 ---
 title: Dead Cells
+created: 2026-09-12
+updated: 2026-12-31
 igdb_url: https://www.igdb.com/games/dead-cells
 cover: "./dead-cells.jpg"
 ---
