@@ -11,11 +11,13 @@ Keeping track of things I'm using daily.
 ### Machines
 
 - Mac mini M4, 24 GB
-- Refurbished iPhone 15 Pro with replaced display, back gesture sometimes
-  doesn't register
+- iPhone 15 Pro, a refurb with replaced display.
+  The replacement display is bizarre, touch stopped working until locked or taps by itself.
 - ~~MacBook 15” from 2015 for home server (Home Assistant etc.)~~\*
   I think it might be dead after 11 years, it's offline and unresponsive to my ping.
   I can't check the physical state while being 5000 km away from the machine.
+- Dell OptiPlex, micro size. A refurb unit for server.
+- Steam Machine. A linux server in disguise.
 
 ### Docks
 
@@ -63,10 +65,12 @@ Keeping track of things I'm using daily.
 - [APC BVX1200LI-MS][ups], a 1200VA UPS\*
 - [AirGradient DIY Pro][airgradient], an air quality monitor\*
 - [Smart Air Sqair][smartair], an air purifier\*
+- [CO2 Sensor by Athom Tech]. It's Sensirion SCD40 + ESP32-C3
 
 [ups]: https://www.apc.com/ph/en/product/BVX1200LI-MS/apc-easy-ups-bvx-1200va-230v-avr-universal-sockets/
 [airgradient]: https://www.airgradient.com/shop/
 [smartair]: https://smartairfilters.com/en/sqair/
+[co2]: https://www.athom.tech/blank-1/co2-sensor-made-for-tasmota-matter
 
 ## Software
 
@@ -112,16 +116,15 @@ followed up by this [Brewfile](https://git.darcien.me/darcien/dotfiles/src/branc
 - [Strava][strava] for sharing activities
 - ~~[HealthFit][healthfit] for syncing activities between apps.~~
   Using built-in integrations these days.
-- [JOIN][join] for cycling training planner
 
 [healthfit]: https://apps.apple.com/us/app/healthfit/id1202650514
-[join]: https://join.cc/
 [strava]: https://www.strava.com/
 [intervals]: https://intervals.icu/
 [zwift]: https://www.zwift.com/
 
 ## Changelog
 
+- 2026-12-31: end of year inventory
 - 2026-12-03: add new audio gear, RIP macbook
 - 2026-06-12: remove old nix setup
 - 2025-05-30: 2025 updates, mark items as left behind
