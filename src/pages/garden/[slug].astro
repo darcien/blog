@@ -1,5 +1,6 @@
 ---
 import Base from "../../layouts/Base.astro";
+import GardenDates from "../../components/GardenDates.astro";
 import { getCollection, render } from "astro:content";
 
 export async function getStaticPaths() {
@@ -24,20 +25,7 @@ const showToc = entry.data.show_toc && headings.length > 0;
   <article>
     <header class="post-header">
       <h1>{title}</h1>
-      <div class="garden-dates">
-        planted{" "}
-        <time datetime={created.toISOString()}>
-          {created.toISOString().slice(0, 10)}
-        </time>
-        {updated && (
-          <Fragment>
-            {" · last tended "}
-            <time datetime={updated.toISOString()}>
-              {updated.toISOString().slice(0, 10)}
-            </time>
-          </Fragment>
-        )}
-      </div>
+      <GardenDates created={created} updated={updated} />
     </header>
     {showToc && (
       <nav class="toc">
@@ -65,14 +53,3 @@ const showToc = entry.data.show_toc && headings.length > 0;
     <Content />
   </article>
 </Base>
-
-<style>
-  .garden-dates {
-    font-size: var(--font-size-secondary);
-    color: var(--text-secondary);
-    /* time already inherits this color; reset size so it isn't compounded */
-    time {
-      font-size: inherit;
-    }
-  }
-</style>

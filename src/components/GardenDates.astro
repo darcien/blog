@@ -1,0 +1,34 @@
+---
+type Props = {
+  created: Date;
+  updated?: Date;
+};
+
+const { created, updated } = Astro.props;
+---
+
+<div class="garden-dates">
+  planted{" "}
+  <time datetime={created.toISOString()}>
+    {created.toISOString().slice(0, 10)}
+  </time>
+  {updated && (
+    <Fragment>
+      {" · last tended "}
+      <time datetime={updated.toISOString()}>
+        {updated.toISOString().slice(0, 10)}
+      </time>
+    </Fragment>
+  )}
+</div>
+
+<style>
+  .garden-dates {
+    font-size: var(--font-size-secondary);
+    color: var(--text-secondary);
+    /* time already inherits this color; reset size so it isn't compounded */
+    time {
+      font-size: inherit;
+    }
+  }
+</style>

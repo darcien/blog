@@ -1,5 +1,6 @@
 ---
 import Base from "../../layouts/Base.astro";
+import GardenDates from "../../components/GardenDates.astro";
 import { Image } from "astro:assets";
 import PixelHeart from "../../assets/img/pixel-heart.svg";
 import { getCollection } from "astro:content";
@@ -8,9 +9,23 @@ import { hasPage } from "../../lib/games";
 const games = (await getCollection("games")).toSorted((a, b) =>
   a.data.title.localeCompare(b.data.title),
 );
+
+const planted = Math.min(...games.map(({ data }) => data.created.getTime()));
+const tended = Math.max(
+  ...games.map(({ data }) => (data.updated ?? data.created).getTime()),
+);
 ---
 
-<Base title="Games" showTitle={true}>
+<Base title="Games">
+  <header class="post-header">
+    <h1>Games</h1>
+    {games.length > 0 && (
+      <GardenDates
+        created={new Date(planted)}
+        updated={tended > planted ? new Date(tended) : undefined}
+      />
+    )}
+  </header>
   <p>Games I play or finished.</p>
   {games.length === 0 && <p>No games yet.</p>}
   {games.length > 0 && (

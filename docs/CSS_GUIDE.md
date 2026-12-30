@@ -68,7 +68,7 @@ body {
 cells. Usually paired with `color: var(--text-secondary)`.
 
 It's `em`, so it compounds where two elements carrying it nest. Set
-`font-size: inherit` on the inner one — see `garden/[slug].astro`.
+`font-size: inherit` on the inner one — see `GardenDates.astro`.
 
 Heading sizes stay literal: the element name already carries the semantic, so a
 token would only add a hop.

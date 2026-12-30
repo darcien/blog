@@ -40,6 +40,8 @@ const games = defineCollection({
   schema: ({ image }) =>
     z.object({
       title: z.string().min(1),
+      created: z.coerce.date(),
+      updated: z.coerce.date().optional(),
       favourite: z.boolean().optional(),
       igdb_url: z.string().startsWith("https://www.igdb.com/games/").optional(),
       cover: image().optional(),
