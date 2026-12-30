@@ -4,7 +4,14 @@ A personal blog built with [Astro](https://astro.build/).
 
 ## Setup
 
-You (don't) need [mise](https://mise.jdx.dev/).
+You need [mise](https://mise.jdx.dev/).
+
+```sh
+mise install
+bun install
+bun run dev
+```
+
 See `mise tasks` for common tasks.
 
 ## Deployment

@@ -1,3 +1,6 @@
+[settings]
+idiomatic_version_file_enable_tools = ["bun"]
+
 [tasks.new]
 description = "Create a post file from the template."
 usage = 'arg "<slug>" help="The file name for the post, in kebab-case and without an extension."'
