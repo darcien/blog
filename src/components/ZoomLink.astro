@@ -1,0 +1,22 @@
+---
+interface Props {
+  /** Full-size file. Must be the largest file the image offers, or the zoom downloads two files. */
+  href: string;
+}
+
+const { href } = Astro.props;
+---
+
+<a class="zoom-link" href={href}>
+  <slot />
+</a>
+<script>
+  import { attachImageZoom } from "../lib/image-zoom";
+
+  // Without JS, the link opens the full-size file. With JS, a click zooms the
+  // small image immediately, then the full-size file replaces it.
+  attachImageZoom(document.querySelectorAll<HTMLAnchorElement>("a.zoom-link"), {
+    backdrop: "color-mix(in srgb, var(--bg) 90%, transparent)",
+    padding: 16,
+  });
+</script>

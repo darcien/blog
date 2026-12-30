@@ -1,6 +1,7 @@
 ---
 import Base from "../../layouts/Base.astro";
-import { Image } from "astro:assets";
+import ZoomLink from "../../components/ZoomLink.astro";
+import { Image, getImage } from "astro:assets";
 import PixelHeart from "../../assets/img/pixel-heart.svg";
 import { getCollection, render } from "astro:content";
 import { hasPage } from "../../lib/games";
@@ -16,6 +17,9 @@ export async function getStaticPaths() {
 const { entry } = Astro.props;
 const { Content } = await render(entry);
 const { title, favourite, cover } = entry.data;
+// Full-size cover. The width matches the largest <Image> width below, so both use one file.
+const coverHref =
+  cover && (await getImage({ src: cover, width: cover.width })).src;
 ---
 
 <Base title={title}>
@@ -36,17 +40,20 @@ const { title, favourite, cover } = entry.data;
         )}
       </h1>
     </header>
-    {cover && (
+    {cover && coverHref && (
       <>
-        <Image
-          class="game-cover"
-          src={cover}
-          alt=""
-          width={300}
-          widths={[300, 600]}
-          sizes="300px"
-          loading="eager"
-        />
+        <div class="game-cover">
+          <ZoomLink href={coverHref}>
+            <Image
+              src={cover}
+              alt={`${title} cover`}
+              width={cover.width}
+              widths={[300, cover.width]}
+              sizes="300px"
+              loading="eager"
+            />
+          </ZoomLink>
+        </div>
         <hr />
       </>
     )}
@@ -56,11 +63,15 @@ const { title, favourite, cover } = entry.data;
 
 <style>
   .game-cover {
+    display: flex;
+    justify-content: center;
     max-inline-size: 300px;
     margin-block-start: var(--flow-space);
     margin-inline: auto;
-    border: 1px solid var(--border);
-    border-radius: 3px;
+    img {
+      border: 1px solid var(--border);
+      border-radius: 3px;
+    }
   }
   .game-fav {
     color: var(--text-secondary);

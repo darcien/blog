@@ -1,6 +1,7 @@
 ---
 import { Image, getImage } from "astro:assets";
 import type { ImageMetadata } from "astro";
+import ZoomLink from "./ZoomLink.astro";
 
 interface Props {
   src: ImageMetadata;
@@ -30,11 +31,7 @@ const zoomHref = (await getImage({ src, width: fullWidth })).src;
 ---
 
 <figure>
-  <a
-    class="figure-zoom"
-    href={zoomHref}
-    aria-label={altText ? undefined : "View full-size image"}
-  >
+  <ZoomLink href={zoomHref}>
     <Image
       src={src}
       alt={altText}
@@ -43,26 +40,10 @@ const zoomHref = (await getImage({ src, width: fullWidth })).src;
       widths={widths}
       sizes={sizes}
     />
-  </a>
+  </ZoomLink>
   {caption && (
     <figcaption>
       <p set:html={caption} />
     </figcaption>
   )}
 </figure>
-<script>
-  import { attachImageZoom } from "../lib/image-zoom";
-
-  // The anchor covers no-JS visitors with plain navigation to the file; with
-  // JS it becomes the zoom trigger. The zoom starts instantly from the img's
-  // width/height attributes; the module's `sizes` bump then makes the browser
-  // fetch the full srcset candidate (same URL as the anchor href) and sharpen
-  // the pixels in place.
-  attachImageZoom(
-    document.querySelectorAll<HTMLAnchorElement>("a.figure-zoom"),
-    {
-      backdrop: "color-mix(in srgb, var(--bg) 90%, transparent)",
-      padding: 16,
-    },
-  );
-</script>

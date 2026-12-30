@@ -306,10 +306,10 @@ img {
   height: auto;
 }
 
-/* Figure.astro wraps images in a link to the full-size file. Cap the anchor
+/* ZoomLink.astro wraps images in a link to the full-size file. Cap the anchor
    so the img can't overflow the column; focus ring for keyboard users
    (WCAG 2.4.7). */
-.figure-zoom {
+.zoom-link {
   max-width: 100%;
   /* Opts out of the shared highlight rule, the accent background is very
   flashy when the image
