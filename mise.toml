@@ -1,5 +1,11 @@
+[tools]
+hk = "2.19.0"
+
 [settings]
 idiomatic_version_file_enable_tools = ["bun"]
+
+[env]
+_.path = ["node_modules/.bin"]
 
 [tasks.new]
 description = "Create a post file from the template."
@@ -57,10 +63,9 @@ description = "Build the site and serve it on a local preview server."
 run = ["bun run build", "bun run preview"]
 
 [tasks.commit]
-description = "Run the precommit script, stage all changes, and commit them."
+description = "Stage all changes and commit them."
 usage = 'arg "<message>" help="The commit message."'
 run = [
-    "bun run precommit",
     "git add --all",
     'git commit -m "$usage_message"',
 ]

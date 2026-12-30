@@ -1,0 +1,14 @@
+amends "hk:/Config.pkl"
+import "hk:/Builtins.pkl"
+
+steps {
+  ["prettier"] = (Builtins.prettier) {
+    // The builtin glob does not include MDX.
+    glob = List("*.astro", "*.css", "*.json", "*.md", "*.mdx", "*.mjs", "*.ts", "*.yaml", "*.yml")
+  }
+  // No glob: content, config and image changes can also break the check.
+  ["astro"] {
+    depends = "prettier"
+    check = "astro check"
+  }
+}

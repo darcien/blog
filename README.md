@@ -9,6 +9,7 @@ You need [mise](https://mise.jdx.dev/).
 ```sh
 mise install
 bun install
+hk install --mise
 bun run dev
 ```
 

@@ -2,12 +2,11 @@
 
 - Never modify ./src/styles/reset.css. Override or extend it.
 - Read ./docs/CSS_GUIDE.md before doing styling with CSS
-- After any code change, run `bun run precommit`. Fix any errors before finishing.
 
 ## Commands
 
 - `bun run build` - static build to `dist/`
-- `bun run precommit` - format + `astro check` type check; run after code changes
+- `hk fix` - format changed files + type check
 
 ## Structure
 
