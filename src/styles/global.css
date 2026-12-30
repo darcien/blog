@@ -419,7 +419,19 @@ figcaption {
   text-decoration: none;
 }
 
-/* -- Post list (home page) -- */
+/* -- Link list (garden, tag index) -- */
+.link-list {
+  list-style: none;
+  padding-inline-start: 0;
+  /* marker reuses the TOC convention: muted "»" before each entry.
+     "" alt keeps screen readers from announcing the glyph. */
+  li::before {
+    content: "» " / "";
+    color: var(--text-secondary);
+  }
+}
+
+/* -- Post list (home page, tag pages) -- */
 .post-list {
   list-style: none;
   padding-inline-start: 0;

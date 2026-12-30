@@ -42,13 +42,13 @@ const { posts, display } = Astro.props;
 <Base title={`Tag: ${display}`}>
   <div data-pagefind-ignore>
     <h1>Tag: {display}</h1>
-    <ul>
+    <ul class="post-list">
       {posts.map((post) => (
         <li>
-          <a href={`/p/${post.id}`}>{post.data.title}</a>
           <time datetime={post.data.date.toISOString()}>
             {post.data.date.toISOString().slice(0, 10)}
           </time>
+          <a href={`/p/${post.id}`}>{post.data.title}</a>
         </li>
       ))}
     </ul>

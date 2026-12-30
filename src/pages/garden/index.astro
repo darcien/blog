@@ -30,7 +30,7 @@ const entries = [
       </a>
     </p>
   </blockquote>
-  <ul class="garden-list" data-pagefind-ignore>
+  <ul class="link-list" data-pagefind-ignore>
     {entries.map((entry) => (
       <li>
         <a href={entry.href}>{entry.title}</a>
@@ -38,16 +38,3 @@ const entries = [
     ))}
   </ul>
 </Base>
-
-<style>
-  .garden-list {
-    list-style: none;
-    padding-inline-start: 0;
-    /* marker reuses the TOC convention: muted "»" before each entry.
-       "" alt keeps screen readers from announcing the glyph. */
-    li::before {
-      content: "» " / "";
-      color: var(--text-secondary);
-    }
-  }
-</style>

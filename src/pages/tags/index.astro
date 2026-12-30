@@ -19,7 +19,7 @@ const sortedTags = Object.entries(
 <Base title="Tags">
   <div data-pagefind-ignore>
     <h1>Tags</h1>
-    <ul>
+    <ul class="link-list">
       {sortedTags.map(([tag, count]) => (
         <li>
           <a href={`/tags/${tag.toLowerCase()}`}>
