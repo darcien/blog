@@ -379,6 +379,11 @@ export const WATCHED_LIVES: WatchedLive[] = [
     title: "湊みやの『一枚いいですか？』〜1st Location 福岡編〜",
     platform: "Zaiko",
   },
+  {
+    date: "2026-12-26",
+    title: "飯田ヒカルの3時間クッキング-Xmasスペシャル-",
+    platform: "Zaiko",
+  },
 ];
 
 const monthName = (yearMonth: string) =>
